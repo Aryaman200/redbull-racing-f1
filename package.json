@@ -1,0 +1,33 @@
+{
+  "name": "redbull-racing-f1",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "eslint . && tsc -b",
+    "shots": "node scripts/shots.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/anybody": "5.3.1",
+    "@fontsource-variable/archivo": "5.3.1",
+    "three": "0.187.0",
+    "three-mesh-bvh": "0.10.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@types/node": "26.6.12",
+    "@types/three": "0.187.0",
+    "eslint": "10.17.0",
+    "meshoptimizer": "^1.3.0",
+    "sharp": "^0.35.6",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vite": "8.4.4"
+  }
+}

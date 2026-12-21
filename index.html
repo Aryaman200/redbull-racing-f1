@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b3ba8">
+  <meta name="description" content="The Red Bull RB22 Formula 1 car in 3D. Drive a lap, watch every system work, and take it apart down to the piston rings.">
+  <title>RedBull racing F1: take the RB22 apart</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 0h20L12 32H0z' fill='%231b3ba8'/%3E%3Cpath d='M20 0h12v32H12z' fill='%23d5dbe4'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ffc61a'/%3E%3C/svg%3E">
+</head>
+<body data-at="hero">
+  <div class="ground" aria-hidden="true"></div>
+  <div class="facet" aria-hidden="true"><div class="title" id="title-light"></div></div>
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a class="mark" href="#top">RedBull racing F1</a>
+    <nav aria-label="Sections">
+      <a href="#systems">Systems</a>
+      <a href="#engine" data-peek="v6">Engine</a>
+      <a href="#gearbox" data-peek="gearbox">Gearbox</a>
+      <a href="#hybrid" data-peek="battery">Hybrid</a>
+      <a href="#wheel" data-peek="corner-fr">Suspension</a>
+      <a href="#air">Wings</a>
+    </nav>
+    <a class="button small" href="#part/car">Take it apart</a>
+  </header>
+
+  <main id="page">
+    <section class="hero" id="top" data-shot="hero">
+      <h1 class="title" id="title" aria-label="RedBull racing F1"></h1>
+      <div class="hero-foot">
+        <p class="lead">The RB22, ready to drive and ready to take apart, right down to the piston rings.</p>
+        <button type="button" class="link" id="drive">Drive in again</button>
+      </div>
+    </section>
+
+    <section class="story" id="systems" data-shot="systems">
+      <div class="pin">
+        <div class="copy">
+          <h2>Fourteen systems</h2>
+          <p>Scroll to pull them off the car. Each one comes apart again, and most of those pieces do too: <span id="count">hundreds of</span> separate parts in all.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="engine" data-shot="engine">
+      <div class="pin">
+        <div class="copy">
+          <h2>Six sparks, two turns</h2>
+          <p>The spark jumps from side to side across the V, with gaps of 90 and then 150 degrees. Each number swells when its cylinder fires.</p>
+          <label class="slide" for="speed">Engine speed <output id="rpm"></output><input type="range" id="speed" min="0" max="1.6" step="0.01" value="0.7"></label>
+          <p class="note">Shown 125 times slower than real life, or you would only see a blur. Teams keep their firing order secret, so this one is typical, not exact.</p>
+          <a class="button" href="#part/v6">Take the engine apart</a>
+        </div>
+        <ol class="order" id="order" aria-label="Firing order: 1, 4, 2, 5, 3, 6"></ol>
+      </div>
+    </section>
+
+    <section class="story" id="gearbox" data-shot="gearbox">
+      <div class="pin">
+        <div class="copy">
+          <h2>Every gear is always turning</h2>
+          <p>All eight pairs stay meshed. A shift only slides one red ring along the shaft, so it grips a different gear. Pick one, or let the lap pick for you.</p>
+          <p class="note" id="ratio"></p>
+          <a class="button" href="#part/gearbox">Take the gearbox apart</a>
+        </div>
+        <div class="gears" id="gears" role="group" aria-label="Gear"></div>
+      </div>
+    </section>
+
+    <section class="story" id="hybrid" data-shot="hybrid">
+      <div class="pin">
+        <div class="copy">
+          <h2>Half fuel, half electric</h2>
+          <p>The battery feeds a 350 kW motor geared to the crankshaft. Brake, and the motor becomes a generator: the white lights on the orange cables turn round.</p>
+          <p class="figure" id="flow" aria-hidden="true"><output id="kw">0</output><span id="way">kW to the wheels</span></p>
+          <div class="pair"><button class="button" type="button" data-hold-brake aria-pressed="false">Hold to brake</button>
+          <a class="link" href="#part/battery">Open the battery</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="wheel" data-shot="wheel">
+      <div class="pin">
+        <div class="copy">
+          <h2>One corner, every job</h2>
+          <p>It steers, stops and soaks up bumps at the same time. The yellow damper hides inside the car, worked by the pushrod.</p>
+          <label class="slide">Steering<input type="range" id="steer" min="-1" max="1" step="0.01" value="0"></label>
+          <label class="slide">Bumps<input type="range" id="bumps" min="0" max="1.6" step="0.01" value="0.7"></label>
+          <div class="pair"><button class="button" type="button" data-hold-brake aria-pressed="false">Hold to brake</button>
+          <a class="link" href="#part/corner-fr">Take the corner apart</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="air" data-shot="air">
+      <div class="pin">
+        <div class="copy">
+          <h2>Wings that change shape</h2>
+          <p>In a bend the wings stand up and push the car on to the road. On a straight they lie flat, and the air slips past. Red marks where the air is thrown upwards.</p>
+          <div class="switch" role="group" aria-label="Wing setting"><button type="button" id="wing-bend" aria-pressed="true">Bend</button><button type="button" id="wing-straight" aria-pressed="false">Straight</button></div>
+          <a class="link" href="#part/rear-wing">Take the rear wing apart</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="story last" id="end" data-shot="end">
+      <div class="pin"><div class="copy">
+      <h2>Your turn</h2>
+      <p>Pick any part to open it, then pick what is inside. The names above it take you back out.</p>
+      <a class="button" href="#part/car">Take it apart</a>
+      <p class="note">An unofficial fan project, not connected with Red Bull Racing, Formula 1 or the FIA. The outside of the car is <a href="https://sketchfab.com/3d-models/2026-redbull-rb22-0a3d24a58e0549d591a5a48c22eec383">2026 Redbull RB22</a> by Tyler_Dave, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cut into parts and given new materials. The machinery inside was made for this site. Teams guard their real insides, so it shows how such parts work, not the RB22’s own design.</p>
+      </div></div>
+    </section>
+  </main>
+
+  <section id="workshop" aria-label="Take the car apart" hidden>
+    <svg id="lines" aria-hidden="true"></svg>
+    <div id="labels"></div>
+    <div class="panel">
+      <nav id="crumbs" aria-label="Where you are"></nav>
+      <h2 id="part-name" tabindex="-1"></h2>
+      <p id="part-about"></p>
+      <ul id="pieces"></ul>
+    </div>
+    <div class="bench" id="bench">
+      <label class="slide" data-for="apart">Apart<input type="range" id="apart" min="0" max="1" step="0.01"></label>
+      <label class="slide">Speed<input type="range" id="pace" min="0" max="1.6" step="0.01"></label>
+      <label class="slide" data-for="steer">Steering<input type="range" id="steer2" min="-1" max="1" step="0.01"></label>
+      <label class="slide" data-for="bumps">Bumps<input type="range" id="bumps2" min="0" max="1.6" step="0.01"></label>
+      <div class="stepper" data-for="gear" role="group" aria-label="Gear"><button type="button" id="down" aria-label="Lower gear">−</button><output id="gear">1</output><button type="button" id="up" aria-label="Higher gear">+</button></div>
+      <button type="button" class="toggle" id="glass" aria-pressed="false">See inside</button>
+      <button type="button" class="toggle" id="brake" data-for="brake" aria-pressed="false">Brake</button>
+      <button type="button" class="toggle" id="wings" data-for="wings" aria-pressed="false">Flat wings</button>
+    </div>
+    <button type="button" class="button small leave" id="leave">Close</button>
+  </section>
+
+  <section class="dock" aria-label="Lap">
+    <div class="lights" id="lights" aria-hidden="true"></div>
+    <button type="button" class="lap" id="lap">Drive a lap</button>
+    <svg class="map" id="map" aria-hidden="true"></svg>
+    <p class="dial gear" aria-hidden="true"><output id="d-gear">1</output><span>gear</span></p>
+    <p class="dial speed" aria-hidden="true"><output id="d-speed">0</output><span>km/h</span></p>
+    <div class="pedals" aria-hidden="true">
+      <span>Throttle</span><i id="d-throttle"></i>
+      <span>Brake</span><i id="d-brake"></i>
+      <span>Battery</span><i id="d-battery"></i>
+    </div>
+    <p class="say" id="say" aria-hidden="true"></p>
+  </section>
+  <noscript>RedBull racing F1 draws the car with JavaScript. Please turn it on.</noscript>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
